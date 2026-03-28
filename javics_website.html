@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javics Automation & Decoration Pvt. Ltd.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:#ffffff; --off:#f6f8fc; --pale:#eef2f9;
+  --blue:#1a3fcc; --blue-mid:#2d5be3; --blue-light:#4a7bf7;
+  --blue-pale:#dce8ff; --navy:#0a1a5c; --sky:#e8f0fe;
+  --text:#1c2340; --muted:#6b7a9a; --border:#d8e2f5;
+  --accent:#00c8ff; --accent2:#7c3aed;
+  --shadow:rgba(26,63,204,0.12); --card-shadow:0 4px 24px rgba(26,63,204,0.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-track{background:var(--pale);} ::-webkit-scrollbar-thumb{background:var(--blue-light);border-radius:2px;}
+#cur{position:fixed;width:8px;height:8px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.08s;}
+#cur-ring{position:fixed;width:32px;height:32px;border:1.5px solid var(--blue-light);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.14s;opacity:0.5;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 5rem;transition:all 0.4s;}
+nav.scrolled{background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border),0 4px 24px rgba(26,63,204,0.06);padding:0.9rem 5rem;}
+.logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.logo-mark{width:40px;height:40px;background:var(--blue);display:flex;align-items:center;justify-content:center;clip-path:polygon(10% 0%,90% 0%,100% 10%,100% 90%,90% 100%,10% 100%,0% 90%,0% 10%);}
+.logo-mark span{font-family:'Playfair Display',serif;color:white;font-size:1.2rem;font-weight:600;}
+.logo-words{display:flex;flex-direction:column;}
+.lw1{font-size:1.1rem;font-weight:700;color:var(--navy);letter-spacing:-0.01em;line-height:1;}
+.lw2{font-size:0.58rem;letter-spacing:0.22em;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;font-weight:500;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1.5px;background:var(--blue);transition:right 0.3s;}
+.nav-links a:hover{color:var(--blue);} .nav-links a:hover::after{right:0;}
+.nav-btn{background:var(--blue);color:white;padding:0.55rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;border:none;cursor:none;transition:all 0.3s;border-radius:4px;}
+.nav-btn:hover{background:var(--navy);transform:translateY(-1px);box-shadow:0 4px 14px var(--shadow);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;border:none;background:none;}
+.hamburger span{width:22px;height:2px;background:var(--blue);border-radius:2px;transition:all 0.3s;}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--white);overflow:hidden;padding-top:80px;}
+.hero-bg-geo{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.gc{position:absolute;border-radius:50%;}
+.gc1{width:700px;height:700px;right:-150px;top:-100px;background:radial-gradient(circle,var(--blue-pale),transparent 70%);opacity:0.6;}
+.gc2{width:400px;height:400px;right:200px;bottom:-100px;background:radial-gradient(circle,rgba(0,200,255,0.15),transparent 70%);opacity:0.4;}
+.gc3{width:300px;height:300px;left:-100px;top:200px;background:radial-gradient(circle,var(--blue-pale),transparent 70%);opacity:0.2;}
+.hero-grid-lines{position:absolute;inset:0;opacity:0.035;background-image:linear-gradient(var(--blue) 1px,transparent 1px),linear-gradient(90deg,var(--blue) 1px,transparent 1px);background-size:50px 50px;}
+.hero-content{position:relative;z-index:2;padding:0 5rem;max-width:700px;}
+.eyebrow{display:inline-flex;align-items:center;gap:0.5rem;background:var(--sky);border:1px solid var(--border);color:var(--blue);font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 0.9rem;border-radius:100px;margin-bottom:1.8rem;animation:fadeUp 0.7s ease both;}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.3)}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,5rem);font-weight:600;line-height:1.1;color:var(--navy);margin-bottom:1.5rem;animation:fadeUp 0.7s 0.12s ease both;}
+.hero-h1 em{color:var(--blue);font-style:italic;}
+.hero-p{font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:2.5rem;animation:fadeUp 0.7s 0.24s ease both;}
+.hero-btns{display:flex;gap:1rem;align-items:center;animation:fadeUp 0.7s 0.36s ease both;}
+.btn-blue{background:var(--blue);color:white;padding:0.85rem 2rem;font-size:0.85rem;font-weight:600;border:none;cursor:none;transition:all 0.3s;border-radius:6px;text-decoration:none;display:inline-block;font-family:'DM Sans',sans-serif;}
+.btn-blue:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow);}
+.btn-ghost{background:white;color:var(--blue);padding:0.85rem 2rem;font-size:0.85rem;font-weight:600;border:2px solid var(--border);cursor:none;transition:all 0.3s;border-radius:6px;text-decoration:none;display:inline-block;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{border-color:var(--blue);background:var(--sky);}
+.hero-chips{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:2rem;animation:fadeUp 0.7s 0.48s ease both;}
+.chip{background:var(--sky);border:1px solid var(--border);color:var(--blue);font-size:0.72rem;font-weight:500;padding:0.3rem 0.8rem;border-radius:100px;}
+.hero-float-cards{position:absolute;right:5rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:1.2rem;z-index:2;animation:fadeUp 0.7s 0.5s ease both;}
+.fc{background:white;border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.5rem;box-shadow:var(--card-shadow);min-width:200px;display:flex;align-items:center;gap:1rem;transition:transform 0.3s;}
+.fc:hover{transform:translateX(-6px);}
+.fc-icon{font-size:1.8rem;}
+.fc-label{font-size:0.68rem;color:var(--muted);font-weight:500;margin-bottom:2px;}
+.fc-val{font-size:1.1rem;font-weight:700;color:var(--navy);}
+.scroll-cue{position:absolute;bottom:2.5rem;left:5rem;display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;color:var(--muted);font-weight:500;animation:fadeUp 0.7s 0.6s ease both;}
+.scroll-bar{width:40px;height:2px;background:var(--border);border-radius:2px;overflow:hidden;}
+.scroll-bar-fill{height:100%;width:40%;background:var(--blue);border-radius:2px;animation:scrollF 2s ease infinite;}
+@keyframes scrollF{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS */
+.stats-band{background:var(--navy);padding:2.5rem 5rem;}
+.stats-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;}
+.stat-b{text-align:center;}
+.stat-b-num{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:600;color:white;line-height:1;display:block;}
+.stat-b-num span{color:var(--accent);}
+.stat-b-label{font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.12em;text-transform:uppercase;margin-top:4px;}
+.stat-div{width:1px;height:50px;background:rgba(255,255,255,0.1);}
+
+/* SECTION BASE */
+section{padding:7rem 5rem;}
+.sec-tag{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue);margin-bottom:0.8rem;}
+.sec-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:600;color:var(--navy);line-height:1.2;}
+.sec-h2 em{font-style:italic;color:var(--blue);}
+.sec-lead{font-size:1rem;color:var(--muted);line-height:1.8;}
+
+/* ABOUT */
+#about{background:var(--off);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:4rem;}
+.about-card{background:white;border-radius:20px;padding:3rem;box-shadow:var(--card-shadow);border:1px solid var(--border);position:relative;overflow:hidden;}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--accent));}
+.icon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;}
+.ig-cell{aspect-ratio:1;background:var(--sky);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:1px solid var(--border);transition:all 0.3s;}
+.ig-cell:hover{background:var(--blue);transform:scale(1.05);}
+.ig-badge{background:var(--blue);color:white;border-radius:12px;padding:1.2rem;text-align:center;grid-column:2/3;grid-row:2/3;}
+.ig-badge .bn{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;display:block;}
+.ig-badge .bt{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;}
+.cert-pill{display:inline-flex;align-items:center;gap:0.5rem;background:var(--sky);border:1px solid var(--border);border-radius:100px;padding:0.6rem 1rem;font-size:0.78rem;font-weight:500;color:var(--blue);position:absolute;bottom:-1.5rem;right:-1.5rem;box-shadow:var(--card-shadow);}
+.cert-check{width:16px;height:16px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.6rem;}
+.about-text{padding-left:1rem;}
+.about-text p{color:var(--muted);font-size:0.95rem;line-height:1.9;margin-bottom:1.2rem;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.feat-card{background:white;border:1px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;align-items:flex-start;gap:0.8rem;transition:all 0.3s;}
+.feat-card:hover{border-color:var(--blue);box-shadow:0 4px 16px rgba(26,63,204,0.1);transform:translateY(-2px);}
+.fi{font-size:1.3rem;margin-top:2px;}
+.fn{font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:3px;}
+.fd{font-size:0.72rem;color:var(--muted);line-height:1.5;}
+
+/* SERVICES */
+#services{background:var(--white);}
+.srv-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;}
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.srv-card{background:var(--off);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;transition:all 0.35s;cursor:none;position:relative;overflow:hidden;}
+.srv-card::after{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--blue-light));opacity:0;transition:opacity 0.35s;}
+.srv-card:hover::after{opacity:1;}
+.srv-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,63,204,0.18);}
+.srv-card>*{position:relative;z-index:1;}
+.srv-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:600;color:var(--border);line-height:1;margin-bottom:1rem;transition:color 0.3s;}
+.srv-card:hover .srv-num{color:rgba(255,255,255,0.2);}
+.srv-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+.srv-name{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.6rem;transition:color 0.3s;}
+.srv-card:hover .srv-name{color:white;}
+.srv-desc{font-size:0.78rem;color:var(--muted);line-height:1.7;transition:color 0.3s;}
+.srv-card:hover .srv-desc{color:rgba(255,255,255,0.8);}
+.srv-link{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;font-weight:600;color:var(--blue);margin-top:1.2rem;text-decoration:none;transition:color 0.3s;opacity:0;}
+.srv-card:hover .srv-link{opacity:1;color:white;}
+
+/* ROBOTICS */
+#robotics{background:var(--navy);position:relative;overflow:hidden;padding:7rem 5rem;}
+.rbt-bg{position:absolute;inset:0;pointer-events:none;}
+.rbt-c{position:absolute;border-radius:50%;}
+.rbt-c1{width:600px;height:600px;right:-200px;top:-200px;background:radial-gradient(circle,rgba(0,200,255,0.08),transparent 70%);}
+.rbt-c2{width:400px;height:400px;left:-100px;bottom:-100px;background:radial-gradient(circle,rgba(124,58,237,0.1),transparent 70%);}
+.rbt-inner{position:relative;z-index:1;}
+.rbt-header{text-align:center;margin-bottom:4rem;}
+.rbt-header .sec-tag{justify-content:center;color:var(--accent);}
+.rbt-header .sec-dot{background:var(--accent);}
+.rbt-header .sec-h2{color:white;}
+.rbt-header .sec-lead{color:rgba(255,255,255,0.5);max-width:580px;margin:1rem auto 0;}
+.rbt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem;}
+.rbt-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:2rem;position:relative;overflow:hidden;transition:all 0.35s;cursor:none;}
+.rbt-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.rbt-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-6px);border-color:rgba(0,200,255,0.2);}
+.rbt-card:hover::before{transform:scaleX(1);}
+.rbt-icon{width:56px;height:56px;background:rgba(0,200,255,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:1.5rem;border:1px solid rgba(0,200,255,0.15);transition:background 0.3s;}
+.rbt-card:hover .rbt-icon{background:rgba(0,200,255,0.2);}
+.rbt-title{font-size:1rem;font-weight:700;color:white;margin-bottom:0.6rem;}
+.rbt-desc{font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.75;}
+.rbt-tags{margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.4rem;}
+.rtag{background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.2);color:var(--accent);font-size:0.65rem;padding:0.2rem 0.6rem;border-radius:100px;font-weight:600;letter-spacing:0.05em;}
+.rbt-cta{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:3rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.rbt-cta h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:white;font-weight:600;}
+.rbt-cta p{color:rgba(255,255,255,0.5);font-size:0.88rem;margin-top:0.5rem;}
+.btn-accent{background:linear-gradient(90deg,var(--accent),#0099cc);color:var(--navy);padding:0.85rem 2rem;font-size:0.85rem;font-weight:700;border:none;cursor:none;transition:all 0.3s;border-radius:6px;text-decoration:none;display:inline-block;font-family:'DM Sans',sans-serif;flex-shrink:0;}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,200,255,0.3);}
+
+/* PRODUCTS */
+#products{background:var(--off);}
+.prod-controls{display:flex;justify-content:space-between;align-items:center;margin:2.5rem 0;flex-wrap:wrap;gap:1rem;}
+.flt-group{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.flt{background:white;border:1.5px solid var(--border);color:var(--muted);padding:0.45rem 1.1rem;font-size:0.75rem;font-weight:600;cursor:none;transition:all 0.25s;border-radius:100px;font-family:'DM Sans',sans-serif;}
+.flt.on,.flt:hover{background:var(--blue);color:white;border-color:var(--blue);}
+.sort-sel{background:white;border:1.5px solid var(--border);color:var(--text);padding:0.45rem 1rem;font-size:0.75rem;font-weight:500;cursor:none;border-radius:8px;font-family:'DM Sans',sans-serif;outline:none;}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.prod-card{background:white;border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:all 0.35s;cursor:none;}
+.prod-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(26,63,204,0.12);border-color:var(--blue-light);}
+.prod-img{aspect-ratio:16/10;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;transition:all 0.4s;}
+.prod-img-ov{position:absolute;inset:0;background:rgba(26,63,204,0.85);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;gap:0.6rem;}
+.prod-card:hover .prod-img-ov{opacity:1;}
+.prod-card:hover .prod-img{transform:scale(1.04);}
+.po-btn{background:white;color:var(--blue);padding:0.5rem 1rem;font-size:0.72rem;font-weight:700;border:none;cursor:none;border-radius:4px;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.po-btn:hover{background:var(--sky);}
+.prod-bdg{position:absolute;top:0.8rem;left:0.8rem;background:var(--blue);color:white;font-size:0.6rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:100px;letter-spacing:0.08em;text-transform:uppercase;}
+.prod-bdg.ai{background:linear-gradient(90deg,var(--accent2),var(--accent));color:white;}
+.prod-body{padding:1.4rem;}
+.prod-cat{font-size:0.65rem;font-weight:600;color:var(--blue);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.4rem;}
+.prod-name{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem;line-height:1.3;}
+.prod-desc{font-size:0.78rem;color:var(--muted);line-height:1.65;}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;border-top:1px solid var(--border);}
+.prod-price{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;color:var(--blue);}
+.prod-price sup{font-family:'DM Sans',sans-serif;font-size:0.7rem;vertical-align:super;}
+.prod-price sub{font-family:'DM Sans',sans-serif;font-size:0.65rem;color:var(--muted);vertical-align:bottom;}
+.add-btn{background:var(--blue);color:white;border:none;padding:0.5rem 1rem;font-size:0.75rem;font-weight:600;cursor:none;border-radius:6px;transition:all 0.25s;font-family:'DM Sans',sans-serif;}
+.add-btn:hover{background:var(--navy);transform:scale(1.05);}
+
+/* PORTFOLIO */
+#portfolio{background:var(--white);}
+.port-filter{display:flex;gap:0.5rem;margin:2.5rem 0;flex-wrap:wrap;}
+.port-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;}
+.port-item{border-radius:14px;overflow:hidden;cursor:none;position:relative;background:var(--sky);transition:all 0.4s;}
+.port-item:hover{transform:scale(1.02);box-shadow:0 16px 40px rgba(26,63,204,0.15);}
+.port-item.lg{grid-column:span 5;grid-row:span 2;}
+.port-item.md{grid-column:span 4;}
+.port-item.sm{grid-column:span 3;}
+.port-item.wide{grid-column:span 7;}
+.port-img{width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;font-size:clamp(2rem,4vw,4rem);transition:transform 0.5s;}
+.port-item:hover .port-img{transform:scale(1.08);}
+.port-ov{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(10,26,92,0.92));opacity:0;transition:opacity 0.35s;display:flex;align-items:flex-end;padding:1.2rem;}
+.port-item:hover .port-ov{opacity:1;}
+.po-cat{font-size:0.62rem;letter-spacing:0.15em;color:var(--accent);font-weight:600;text-transform:uppercase;margin-bottom:0.2rem;}
+.po-name{font-size:1rem;font-weight:700;color:white;}
+
+/* WHY */
+#why{background:linear-gradient(135deg,var(--blue) 0%,var(--navy) 100%);position:relative;overflow:hidden;}
+.why-shape{position:absolute;border-radius:50%;background:rgba(255,255,255,0.04);}
+.ws1{width:500px;height:500px;right:-200px;top:-100px;}
+.ws2{width:300px;height:300px;left:200px;bottom:-100px;}
+.why-inner{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:center;position:relative;z-index:1;}
+.why-left .sec-tag{color:rgba(255,255,255,0.7);}
+.why-left .sec-dot{background:var(--accent);}
+.why-left .sec-h2{color:white;}
+.why-left p{color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.8;margin-top:1rem;}
+.why-right{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.why-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.8rem;transition:all 0.3s;}
+.why-card:hover{background:rgba(255,255,255,0.12);transform:translateY(-3px);}
+.wc-icon{font-size:1.8rem;margin-bottom:1rem;}
+.wc-title{font-size:0.95rem;font-weight:700;color:white;margin-bottom:0.5rem;}
+.wc-desc{font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.7;}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--off);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.testi-card{background:white;border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all 0.3s;}
+.testi-card:hover{border-color:var(--blue-light);box-shadow:var(--card-shadow);transform:translateY(-4px);}
+.tq{font-size:3rem;font-family:'Playfair Display',serif;color:var(--blue-pale);line-height:0.7;margin-bottom:1rem;}
+.tt{font-size:0.88rem;color:var(--muted);line-height:1.85;font-style:italic;margin-bottom:1.5rem;}
+.ts{color:#f59e0b;font-size:0.85rem;margin-bottom:0.8rem;letter-spacing:2px;}
+.ta{display:flex;align-items:center;gap:0.8rem;}
+.tav{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;color:white;font-weight:600;}
+.tn{font-size:0.85rem;font-weight:700;color:var(--navy);}
+.tr{font-size:0.7rem;color:var(--blue);margin-top:1px;}
+
+/* CONTACT */
+#contact{background:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;margin-top:4rem;}
+.cl h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--navy);font-weight:600;margin-bottom:0.8rem;}
+.cl>p{color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:2.5rem;}
+.ci-list{display:flex;flex-direction:column;gap:1rem;}
+.ci{display:flex;align-items:center;gap:1rem;background:var(--off);border:1px solid var(--border);border-radius:12px;padding:1.1rem;transition:all 0.3s;}
+.ci:hover{border-color:var(--blue);background:var(--sky);}
+.ci-ico{width:42px;height:42px;background:var(--sky);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;border:1px solid var(--border);}
+.ci-lbl{font-size:0.65rem;color:var(--blue);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;}
+.ci-val{font-size:0.88rem;color:var(--text);font-weight:500;margin-top:2px;}
+.cform{background:var(--off);border:1px solid var(--border);border-radius:20px;padding:2.5rem;}
+.cf-h{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem;}
+.cf-sub{font-size:0.8rem;color:var(--muted);margin-bottom:2rem;}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.fl{font-size:0.7rem;font-weight:600;color:var(--navy);letter-spacing:0.05em;}
+.fi,.fsl,.fta{background:white;border:1.5px solid var(--border);color:var(--text);padding:0.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;transition:border-color 0.25s;border-radius:8px;}
+.fi:focus,.fsl:focus,.fta:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,63,204,0.08);}
+.fsl{appearance:none;cursor:none;}
+.fta{min-height:110px;resize:vertical;}
+.fnote{font-size:0.72rem;color:var(--muted);margin-top:-0.5rem;margin-bottom:1.2rem;}
+.fsub{background:var(--blue);color:white;padding:0.9rem 2rem;font-size:0.85rem;font-weight:700;border:none;cursor:none;border-radius:8px;font-family:'DM Sans',sans-serif;transition:all 0.3s;width:100%;}
+.fsub:hover{background:var(--navy);transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow);}
+
+/* FOOTER */
+footer{background:var(--navy);padding:5rem 5rem 2rem;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem;}
+.ft-brand p{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.8;margin:1.2rem 0 1.5rem;}
+.soc{display:flex;gap:0.6rem;}
+.soca{width:36px;height:36px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.8rem;transition:all 0.3s;}
+.soca:hover{background:var(--blue);border-color:var(--blue);color:white;}
+.ft-col h5{font-size:0.68rem;letter-spacing:0.2em;color:rgba(255,255,255,0.45);text-transform:uppercase;font-weight:700;margin-bottom:1.2rem;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:0.7rem;}
+.ft-col ul a{text-decoration:none;color:rgba(255,255,255,0.4);font-size:0.82rem;transition:color 0.25s;}
+.ft-col ul a:hover{color:var(--accent);}
+.ft-nl p{font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.7;margin-bottom:1rem;}
+.nl-form{display:flex;gap:0.5rem;}
+.nl-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:white;padding:0.7rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;outline:none;border-radius:8px;}
+.nl-input::placeholder{color:rgba(255,255,255,0.3);}
+.nl-input:focus{border-color:var(--accent);}
+.nl-btn{background:var(--accent);color:var(--navy);border:none;padding:0 1rem;cursor:none;border-radius:8px;font-weight:700;font-size:0.85rem;transition:all 0.3s;}
+.nl-btn:hover{background:white;}
+.footer-btm{border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.footer-btm p{font-size:0.75rem;color:rgba(255,255,255,0.3);}
+.footer-btm span{color:var(--accent);}
+.cert-bgs{display:flex;gap:0.8rem;}
+.cbadge{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);font-size:0.65rem;padding:0.25rem 0.7rem;border-radius:100px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* CART */
+.cart-fab{position:fixed;bottom:2rem;right:2rem;width:54px;height:54px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;z-index:100;font-size:1.3rem;box-shadow:0 6px 24px var(--shadow);transition:all 0.3s;}
+.cart-fab:hover{background:var(--navy);transform:scale(1.1);}
+.c-cnt{position:absolute;top:-4px;right:-4px;background:var(--accent);color:var(--navy);width:20px;height:20px;border-radius:50%;font-size:0.65rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:400px;background:white;z-index:2000;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(26,63,204,0.12);}
+.cart-drawer.open{transform:translateX(0);}
+.c-hd{padding:1.5rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.c-hd h3{font-size:1.1rem;font-weight:700;color:var(--navy);}
+.c-x{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:none;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.2s;}
+.c-x:hover{background:var(--off);color:var(--blue);}
+.c-body{flex:1;overflow-y:auto;padding:1.5rem 2rem;}
+.c-empty{text-align:center;padding:3rem 0;color:var(--muted);}
+.c-ei{font-size:3rem;margin-bottom:1rem;opacity:0.3;}
+.cit{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);}
+.cit-img{width:56px;height:56px;background:var(--sky);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;border:1px solid var(--border);}
+.cit-info{flex:1;}
+.cit-name{font-size:0.85rem;font-weight:600;color:var(--navy);}
+.cit-price{font-size:0.8rem;color:var(--blue);font-weight:700;margin-top:2px;}
+.cit-qty{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;}
+.qb{width:26px;height:26px;background:var(--off);border:1.5px solid var(--border);color:var(--text);cursor:none;font-size:0.9rem;border-radius:6px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
+.qb:hover{border-color:var(--blue);color:var(--blue);background:var(--sky);}
+.qn{font-size:0.82rem;min-width:18px;text-align:center;font-weight:600;}
+.c-rm{background:none;border:none;color:var(--muted);cursor:none;font-size:0.78rem;transition:color 0.2s;margin-left:0.5rem;}
+.c-rm:hover{color:#ef4444;}
+.c-ft{padding:1.5rem 2rem;border-top:1px solid var(--border);background:var(--off);}
+.c-tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.c-tot span{font-size:0.75rem;font-weight:600;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;}
+.c-tp{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:600;color:var(--blue);}
+.chk-btn{width:100%;background:var(--blue);color:white;padding:1rem;font-size:0.85rem;font-weight:700;border:none;cursor:none;border-radius:8px;font-family:'DM Sans',sans-serif;transition:all 0.3s;}
+.chk-btn:hover{background:var(--navy);}
+.ov-bg{position:fixed;inset:0;background:rgba(10,26,92,0.4);z-index:1999;opacity:0;pointer-events:none;transition:opacity 0.4s;backdrop-filter:blur(4px);}
+.ov-bg.show{opacity:1;pointer-events:all;}
+.toast{position:fixed;bottom:6rem;right:2rem;background:var(--navy);color:white;padding:0.9rem 1.4rem;font-size:0.82rem;font-weight:500;z-index:3000;transform:translateY(20px);opacity:0;transition:all 0.3s;pointer-events:none;border-radius:10px;box-shadow:0 8px 24px rgba(10,26,92,0.2);border-left:3px solid var(--accent);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast strong{color:var(--accent);}
+
+/* MOBILE */
+.mob-menu{display:none;position:fixed;inset:0;background:white;z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);text-decoration:none;font-weight:600;transition:color 0.2s;}
+.mob-menu a:hover{color:var(--blue);}
+.mob-close{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--blue);font-size:1.5rem;cursor:none;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .srv-grid{grid-template-columns:repeat(2,1fr);}
+  .rbt-grid{grid-template-columns:repeat(2,1fr);}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .hero-float-cards{display:none;}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;} nav.scrolled{padding:0.8rem 1.5rem;}
+  .nav-links,.nav-btn{display:none;} .hamburger{display:flex;}
+  section,#robotics{padding:5rem 1.5rem;}
+  .hero-content{padding:0 1.5rem;}
+  .stats-band{padding:2rem 1.5rem;} .stats-inner{flex-wrap:wrap;gap:2rem;} .stat-div{display:none;}
+  .about-grid,.contact-grid,.why-inner{grid-template-columns:1fr;gap:3rem;}
+  .srv-grid,.rbt-grid,.prod-grid,.testi-grid{grid-template-columns:1fr;}
+  .port-grid{display:flex;flex-direction:column;}
+  .footer-top{grid-template-columns:1fr;gap:2rem;}
+  footer{padding:4rem 1.5rem 2rem;}
+  .footer-btm{flex-direction:column;gap:1rem;text-align:center;}
+  .f-row{grid-template-columns:1fr;}
+  .srv-header{flex-direction:column;gap:1rem;align-items:flex-start;}
+  .prod-controls{flex-direction:column;align-items:flex-start;}
+  .cart-drawer{width:100%;}
+  .rbt-cta{flex-direction:column;}
+  .why-right{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div class="ov-bg" id="ovBg" onclick="closeCart()"></div>
+<div class="toast" id="toast">✓ <strong id="toastN"></strong> added to enquiry</div>
+
+<div class="cart-fab" onclick="openCart()">🛍<div class="c-cnt" id="cCnt">0</div></div>
+
+<div class="cart-drawer" id="cartD">
+  <div class="c-hd"><h3>Enquiry Cart</h3><button class="c-x" onclick="closeCart()">✕</button></div>
+  <div class="c-body" id="cBody"><div class="c-empty"><div class="c-ei">🛒</div><p>Cart is empty.<br><small style="color:var(--muted)">Add products to get a quote.</small></p></div></div>
+  <div class="c-ft">
+    <div class="c-tot"><span>Estimated Total</span><span class="c-tp" id="cTot">₹0</span></div>
+    <button class="chk-btn" onclick="checkout()">Request Custom Quote →</button>
+  </div>
+</div>
+
+<div class="mob-menu" id="mobM">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#robotics" onclick="closeMob()">Robotics & AI</a>
+  <a href="#products" onclick="closeMob()">Products</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-mark"><span>J</span></div>
+    <div class="logo-words"><span class="lw1">JAVICS</span><span class="lw2">Automation & Decoration</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#robotics">Robotics & AI</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="gotoContact()">Get a Quote</button>
+  <button class="hamburger" onclick="openMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-geo"><div class="gc gc1"></div><div class="gc gc2"></div><div class="gc gc3"></div></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="eyebrow"><div class="eyebrow-dot"></div>India's Premier Automation & Design Studio</div>
+    <h1 class="hero-h1">Intelligent Spaces.<br><em>Exceptional</em> Design.</h1>
+    <p class="hero-p">Javics transforms homes, offices, and commercial spaces with cutting-edge automation, AI-powered robotics, and bespoke interior design — crafting environments that are smarter, safer, and more beautiful.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-blue">Explore Products</a>
+      <a href="#portfolio" class="btn-ghost">View Our Work</a>
+    </div>
+    <div class="hero-chips">
+      <span class="chip">🏠 Home Automation</span>
+      <span class="chip">🤖 Robotics & AI</span>
+      <span class="chip">🎨 Interior Design</span>
+      <span class="chip">🏢 Commercial Solutions</span>
+    </div>
+  </div>
+  <div class="hero-float-cards">
+    <div class="fc"><div class="fc-icon">✅</div><div><div class="fc-label">Projects Completed</div><div class="fc-val">500+</div></div></div>
+    <div class="fc"><div class="fc-icon">⭐</div><div><div class="fc-label">Client Rating</div><div class="fc-val">4.9 / 5.0</div></div></div>
+    <div class="fc"><div class="fc-icon">🤖</div><div><div class="fc-label">AI Deployments</div><div class="fc-val">120+</div></div></div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-bar"><div class="scroll-bar-fill"></div></div>Scroll to explore</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-b"><span class="stat-b-num">500<span>+</span></span><span class="stat-b-label">Projects Delivered</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-b"><span class="stat-b-num">12<span>+</span></span><span class="stat-b-label">Years of Excellence</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-b"><span class="stat-b-num">98<span>%</span></span><span class="stat-b-label">Client Satisfaction</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-b"><span class="stat-b-num">120<span>+</span></span><span class="stat-b-label">AI Deployments</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-b"><span class="stat-b-num">25<span>+</span></span><span class="stat-b-label">Cities Served</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-tag"><div class="sec-dot"></div>Who We Are</div>
+  <h2 class="sec-h2">Redefining <em>Spaces</em> Since 2012</h2>
+  <div class="about-grid">
+    <div class="rv">
+      <div class="about-card">
+        <div class="icon-grid">
+          <div class="ig-cell">🏠</div><div class="ig-cell">🤖</div><div class="ig-cell">🎨</div>
+          <div class="ig-badge"><span class="bn">12+</span><span class="bt">Years Experience</span></div>
+          <div class="ig-cell">💡</div><div class="ig-cell">🔒</div>
+          <div class="ig-cell">🎬</div><div class="ig-cell">🏢</div><div class="ig-cell">🌡</div>
+        </div>
+        <div class="cert-pill"><div class="cert-check">✓</div>ISO 9001:2015 Certified</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-tag" style="margin-top:0"><div class="sec-dot"></div>Our Story</div>
+      <h2 class="sec-h2" style="margin-bottom:1.5rem">Building India's <em>Smartest</em> Spaces</h2>
+      <p>Javics Automation and Decoration Pvt. Ltd. is a multi-disciplinary technology and design firm headquartered in Noida. Since 2012, we've pioneered the integration of intelligent automation, AI-driven robotics, and premium interior design.</p>
+      <p>Our team of engineers, designers, and AI specialists work in harmony to deliver projects that redefine what's possible in modern living and working environments across India.</p>
+      <div class="feat-grid">
+        <div class="feat-card rv"><div class="fi">🏆</div><div><div class="fn">Award Winning</div><div class="fd">Nationally recognized for design & technology excellence</div></div></div>
+        <div class="feat-card rv"><div class="fi">⚡</div><div><div class="fn">Fast Deployment</div><div class="fd">On-time delivery with zero compromise on quality</div></div></div>
+        <div class="feat-card rv"><div class="fi">🛡</div><div><div class="fn">5-Year Warranty</div><div class="fd">All automation & AI systems fully guaranteed</div></div></div>
+        <div class="feat-card rv"><div class="fi">📱</div><div><div class="fn">24/7 Support</div><div class="fd">Dedicated technical assistance, round-the-clock</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="srv-header">
+    <div>
+      <div class="sec-tag"><div class="sec-dot"></div>What We Do</div>
+      <h2 class="sec-h2">Our Core <em>Services</em></h2>
+    </div>
+    <p class="sec-lead" style="max-width:340px">End-to-end solutions for homes, offices, and commercial spaces — beautifully engineered.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card rv"><div class="srv-num">01</div><span class="srv-icon">🏠</span><div class="srv-name">Home Automation</div><p class="srv-desc">Smart control of lighting, climate, security & entertainment from one seamless app interface.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+    <div class="srv-card rv"><div class="srv-num">02</div><span class="srv-icon">🎨</span><div class="srv-name">Interior Decoration</div><p class="srv-desc">Bespoke interior design from concept to completion — spaces that reflect your unique identity.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+    <div class="srv-card rv"><div class="srv-num">03</div><span class="srv-icon">🏢</span><div class="srv-name">Commercial Automation</div><p class="srv-desc">Intelligent building management for offices, retail, hospitality & large commercial spaces.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+    <div class="srv-card rv"><div class="srv-num">04</div><span class="srv-icon">🤖</span><div class="srv-name">Robotics & AI</div><p class="srv-desc">AI-powered robots, computer vision, and machine learning for next-generation smart environments.</p><a href="#robotics" class="srv-link">Explore →</a></div>
+    <div class="srv-card rv"><div class="srv-num">05</div><span class="srv-icon">🎬</span><div class="srv-name">AV & Entertainment</div><p class="srv-desc">Premium home theatres, distributed audio & immersive AV experiences for every space.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+    <div class="srv-card rv"><div class="srv-num">06</div><span class="srv-icon">🔒</span><div class="srv-name">Security Systems</div><p class="srv-desc">AI-powered CCTV, biometric access, video door phones & integrated alarm monitoring.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+    <div class="srv-card rv"><div class="srv-num">07</div><span class="srv-icon">💡</span><div class="srv-name">Smart Lighting</div><p class="srv-desc">Architectural lighting design, mood scene control & energy-efficient automated systems.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+    <div class="srv-card rv"><div class="srv-num">08</div><span class="srv-icon">🔧</span><div class="srv-name">AMC & Support</div><p class="srv-desc">Annual maintenance contracts and 24/7 dedicated support to keep systems running flawlessly.</p><a href="#contact" class="srv-link">Enquire →</a></div>
+  </div>
+</section>
+
+<!-- ROBOTICS & AI -->
+<section id="robotics">
+  <div class="rbt-bg"><div class="rbt-c rbt-c1"></div><div class="rbt-c rbt-c2"></div></div>
+  <div class="rbt-inner">
+    <div class="rbt-header">
+      <div class="sec-tag"><div class="sec-dot"></div>Robotics & Artificial Intelligence</div>
+      <h2 class="sec-h2">The Future of <em>Intelligent</em> Spaces</h2>
+      <p class="sec-lead">We deploy cutting-edge AI and robotics that transform how spaces think, respond, and operate — autonomously, intelligently, and continuously.</p>
+    </div>
+    <div class="rbt-grid">
+      <div class="rbt-card rv"><div class="rbt-icon">🤖</div><div class="rbt-title">Autonomous Service Robots</div><p class="rbt-desc">Deploy intelligent robots for hospitality, retail, and healthcare — from delivery bots to AI reception assistants operating 24/7.</p><div class="rbt-tags"><span class="rtag">ROS 2</span><span class="rtag">LiDAR</span><span class="rtag">SLAM</span><span class="rtag">Nav2</span></div></div>
+      <div class="rbt-card rv"><div class="rbt-icon">👁</div><div class="rbt-title">AI Computer Vision</div><p class="rbt-desc">Real-time facial recognition, occupancy analytics, crowd monitoring & anomaly detection for security and operational intelligence.</p><div class="rbt-tags"><span class="rtag">OpenCV</span><span class="rtag">YOLO v8</span><span class="rtag">Edge AI</span></div></div>
+      <div class="rbt-card rv"><div class="rbt-icon">🧠</div><div class="rbt-title">Machine Learning Systems</div><p class="rbt-desc">Predictive automation that learns your preferences — energy optimization, personalized lighting schedules, and adaptive climate control.</p><div class="rbt-tags"><span class="rtag">TensorFlow</span><span class="rtag">PyTorch</span><span class="rtag">MLOps</span></div></div>
+      <div class="rbt-card rv"><div class="rbt-icon">🗣</div><div class="rbt-title">Voice & NLP Control</div><p class="rbt-desc">Natural language control for your entire space in Hindi and English. Command your home or office the way you naturally speak.</p><div class="rbt-tags"><span class="rtag">LLM</span><span class="rtag">ASR</span><span class="rtag">TTS</span><span class="rtag">Wake Word</span></div></div>
+      <div class="rbt-card rv"><div class="rbt-icon">⚡</div><div class="rbt-title">AI Energy Management</div><p class="rbt-desc">Smart grid integration and AI-driven energy optimization that reduces consumption by up to 40% without sacrificing comfort or aesthetics.</p><div class="rbt-tags"><span class="rtag">IoT</span><span class="rtag">Digital Twin</span><span class="rtag">SCADA</span></div></div>
+      <div class="rbt-card rv"><div class="rbt-icon">🔮</div><div class="rbt-title">Predictive Maintenance</div><p class="rbt-desc">AI continuously monitors your systems, predicting failures before they happen and automatically scheduling proactive maintenance.</p><div class="rbt-tags"><span class="rtag">Anomaly AI</span><span class="rtag">IIoT</span><span class="rtag">CMMS</span></div></div>
+    </div>
+    <div class="rbt-cta rv">
+      <div>
+        <h3>Ready to deploy AI in your space?</h3>
+        <p>Book a free 60-minute AI & Robotics consultation with our certified engineers and discover what's possible.</p>
+      </div>
+      <a href="#contact" class="btn-accent">Book Free Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="sec-tag"><div class="sec-dot"></div>Shop Online</div>
+  <h2 class="sec-h2">Featured <em>Products</em></h2>
+  <div class="prod-controls">
+    <div class="flt-group">
+      <button class="flt on" onclick="fP('all',this)">All</button>
+      <button class="flt" onclick="fP('automation',this)">Automation</button>
+      <button class="flt" onclick="fP('ai',this)">AI & Robotics</button>
+      <button class="flt" onclick="fP('lighting',this)">Lighting</button>
+      <button class="flt" onclick="fP('security',this)">Security</button>
+      <button class="flt" onclick="fP('decor',this)">Decor</button>
+    </div>
+    <select class="sort-sel" onchange="sP(this.value)">
+      <option value="">Sort: Featured</option>
+      <option value="low">Price: Low → High</option>
+      <option value="high">Price: High → Low</option>
+    </select>
+  </div>
+  <div class="prod-grid" id="pGrid"></div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="sec-tag"><div class="sec-dot"></div>Our Work</div>
+  <h2 class="sec-h2">Project <em>Gallery</em></h2>
+  <div class="port-filter">
+    <button class="flt on">All Projects</button>
+    <button class="flt" onclick="pf(this)">Home Automation</button>
+    <button class="flt" onclick="pf(this)">Interior Design</button>
+    <button class="flt" onclick="pf(this)">Robotics & AI</button>
+    <button class="flt" onclick="pf(this)">Commercial</button>
+  </div>
+  <div class="port-grid">
+    <div class="port-item lg rv"><div class="port-img" style="min-height:340px">🏙</div><div class="port-ov"><div><div class="po-cat">Home Automation</div><div class="po-name">Smart Villa — Gurugram</div></div></div></div>
+    <div class="port-item md rv"><div class="port-img" style="min-height:160px">🤖</div><div class="port-ov"><div><div class="po-cat">Robotics & AI</div><div class="po-name">Service Robot — 5★ Hotel, Jaipur</div></div></div></div>
+    <div class="port-item sm rv"><div class="port-img" style="min-height:160px">💡</div><div class="port-ov"><div><div class="po-cat">Lighting Design</div><div class="po-name">Retail — Connaught Place</div></div></div></div>
+    <div class="port-item md rv"><div class="port-img" style="min-height:160px">🏢</div><div class="port-ov"><div><div class="po-cat">Commercial Automation</div><div class="po-name">Corporate HQ — Noida</div></div></div></div>
+    <div class="port-item sm rv"><div class="port-img" style="min-height:160px">🎬</div><div class="port-ov"><div><div class="po-cat">AV Systems</div><div class="po-name">Home Theatre — Gurgaon</div></div></div></div>
+    <div class="port-item wide rv"><div class="port-img" style="min-height:160px">🛋</div><div class="port-ov"><div><div class="po-cat">Interior Design</div><div class="po-name">Penthouse Suite — South Delhi</div></div></div></div>
+    <div class="port-item sm rv"><div class="port-img" style="min-height:160px">🧠</div><div class="port-ov"><div><div class="po-cat">AI Integration</div><div class="po-name">Smart Office — Pune</div></div></div></div>
+    <div class="port-item md rv"><div class="port-img" style="min-height:160px">🏨</div><div class="port-ov"><div><div class="po-cat">Hospitality Automation</div><div class="po-name">Boutique Hotel — Jaipur</div></div></div></div>
+    <div class="port-item sm rv"><div class="port-img" style="min-height:160px">🔒</div><div class="port-ov"><div><div class="po-cat">AI Security</div><div class="po-name">Surveillance — Mumbai</div></div></div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-shape ws1"></div><div class="why-shape ws2"></div>
+  <div class="why-inner">
+    <div class="why-left">
+      <div class="sec-tag"><div class="sec-dot"></div>Why Javics</div>
+      <h2 class="sec-h2">The <em>Javics</em> Advantage</h2>
+      <p>We don't just install systems — we engineer intelligent experiences. Our unique blend of AI expertise, design sensibility, and engineering precision sets us apart.</p>
+    </div>
+    <div class="why-right">
+      <div class="why-card rv"><div class="wc-icon">🎯</div><div class="wc-title">Turnkey Solutions</div><p class="wc-desc">End-to-end project management from design to delivery — one team, one point of contact, zero hassle.</p></div>
+      <div class="why-card rv"><div class="wc-icon">🔬</div><div class="wc-title">Global Tech Partners</div><p class="wc-desc">Certified partners of Crestron, Lutron, Legrand, Honeywell and leading AI platform providers globally.</p></div>
+      <div class="why-card rv"><div class="wc-icon">🤖</div><div class="wc-title">AI-First Approach</div><p class="wc-desc">Every project is designed with AI integration in mind — future-proof systems that get smarter over time.</p></div>
+      <div class="why-card rv"><div class="wc-icon">💎</div><div class="wc-title">Premium Quality</div><p class="wc-desc">Only the finest components, backed by 5-year warranties and dedicated 24/7 technical support teams.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec-tag"><div class="sec-dot"></div>Client Stories</div>
+  <h2 class="sec-h2">What Our <em>Clients Say</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card rv"><div class="tq">"</div><div class="ts">★★★★★</div><p class="tt">Javics transformed our villa into a truly intelligent home. The AI learns our routines, everything just works. The interior design is world-class — absolutely worth every rupee.</p><div class="ta"><div class="tav">R</div><div><div class="tn">Rajesh Malhotra</div><div class="tr">Entrepreneur · South Delhi</div></div></div></div>
+    <div class="testi-card rv"><div class="tq">"</div><div class="ts">★★★★★</div><p class="tt">The AI service robots Javics deployed have genuinely wowed our guests. Our hotel's satisfaction scores have jumped significantly since the deployment. Exceptional work.</p><div class="ta"><div class="tav">V</div><div><div class="tn">Vikram Bhatia</div><div class="tr">Hotel Owner · Rajasthan</div></div></div></div>
+    <div class="testi-card rv"><div class="tq">"</div><div class="ts">★★★★★</div><p class="tt">Our office automation was delivered on time and on budget. The AI energy management has already cut our electricity bills by 35%. The team is highly professional.</p><div class="ta"><div class="tav">P</div><div><div class="tn">Priya Sharma</div><div class="tr">Director · Tech Startup, Noida</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-tag"><div class="sec-dot"></div>Get In Touch</div>
+  <h2 class="sec-h2">Let's Build Something <em>Extraordinary</em></h2>
+  <div class="contact-grid">
+    <div class="cl">
+      <h3>Ready to transform your space?</h3>
+      <p>Whether you want home automation, AI robotics, bespoke interiors, or commercial solutions — our team is here. Get a free consultation today.</p>
+      <div class="ci-list">
+        <div class="ci"><div class="ci-ico">📍</div><div><div class="ci-lbl">Our Office</div><div class="ci-val">Sector 18, Noida, UP — 201301</div></div></div>
+        <div class="ci"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val">+91 98765 43210</div></div></div>
+        <div class="ci"><div class="ci-ico">✉</div><div><div class="ci-lbl">Email</div><div class="ci-val">info@javics.in</div></div></div>
+        <div class="ci"><div class="ci-ico">🕐</div><div><div class="ci-lbl">Working Hours</div><div class="ci-val">Mon–Sat: 9:00 AM – 7:00 PM</div></div></div>
+      </div>
+    </div>
+    <div class="cform">
+      <div class="cf-h">Send us an Enquiry</div>
+      <div class="cf-sub">We'll respond within 24 hours with a tailored proposal.</div>
+      <form onsubmit="submitF(event)">
+        <div class="f-row">
+          <div class="fg"><label class="fl">Full Name *</label><input class="fi" placeholder="Your name" required></div>
+          <div class="fg"><label class="fl">Phone *</label><input class="fi" placeholder="+91 XXXXX XXXXX" required></div>
+        </div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="you@email.com"></div>
+        <div class="fg"><label class="fl">Service of Interest *</label>
+          <select class="fsl" required>
+            <option value="">Select a service...</option>
+            <option>Home Automation</option>
+            <option>Interior Decoration</option>
+            <option>Commercial Automation</option>
+            <option>Robotics & AI Solutions</option>
+            <option>AV & Entertainment</option>
+            <option>Security Systems</option>
+            <option>Smart Lighting</option>
+            <option>AMC & Support</option>
+            <option>Multiple Services</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <div class="fg"><label class="fl">Project Type</label><select class="fsl"><option>Residential</option><option>Commercial</option><option>Hospitality</option><option>Industrial</option></select></div>
+          <div class="fg"><label class="fl">Budget Range</label><select class="fsl"><option>Under ₹2 Lakh</option><option>₹2–5 Lakh</option><option>₹5–15 Lakh</option><option>₹15–50 Lakh</option><option>Above ₹50 Lakh</option></select></div>
+        </div>
+        <div class="fg"><label class="fl">Project Details</label><textarea class="fta" placeholder="Describe your project, requirements, and vision..."></textarea></div>
+        <p class="fnote">🔒 Your information is 100% confidential and never shared.</p>
+        <button type="submit" class="fsub">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="ft-brand">
+      <div class="logo" style="margin-bottom:1.2rem">
+        <div class="logo-mark"><span>J</span></div>
+        <div class="logo-words"><span class="lw1" style="color:white">JAVICS</span><span class="lw2">Automation & Decoration Pvt. Ltd.</span></div>
+      </div>
+      <p>Crafting India's smartest and most beautiful spaces since 2012. Where AI meets aesthetics, and automation meets elegance.</p>
+      <div class="soc">
+        <a href="#" class="soca">in</a><a href="#" class="soca">ig</a>
+        <a href="#" class="soca">fb</a><a href="#" class="soca">yt</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Home Automation</a></li>
+        <li><a href="#services">Interior Decoration</a></li>
+        <li><a href="#robotics">Robotics & AI</a></li>
+        <li><a href="#services">Commercial Automation</a></li>
+        <li><a href="#services">AV & Entertainment</a></li>
+        <li><a href="#services">Security Systems</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="ft-col ft-nl">
+      <h5>Newsletter</h5>
+      <p>Stay ahead with the latest in AI, automation & design. Subscribe for expert insights.</p>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="Your email...">
+        <button class="nl-btn" onclick="sub()">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p>© 2024 <span>Javics Automation and Decoration Pvt. Ltd.</span> All Rights Reserved.</p>
+    <div class="cert-bgs">
+      <span class="cbadge">ISO 9001</span>
+      <span class="cbadge">Make in India</span>
+      <span class="cbadge">MSME Certified</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},60);
+});
+document.querySelectorAll('a,button,.srv-card,.prod-card,.port-item,.rbt-card,.why-card,.testi-card,.ci,.feat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.2)';ring.style.transform='translate(-50%,-50%) scale(1.5)';ring.style.opacity='0.8';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.opacity='0.5';});
+});
+
+// NAV
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>60));
+function gotoContact(){document.getElementById('contact').scrollIntoView({behavior:'smooth'});}
+function openMob(){document.getElementById('mobM').classList.add('open');}
+function closeMob(){document.getElementById('mobM').classList.remove('open');}
+
+// PRODUCTS
+const prods=[
+  {id:1,cat:'automation',name:'Smart Home Hub Pro',desc:'Central controller for 500+ smart devices. Voice, app & scene control.',price:24999,icon:'🎛',badge:'Bestseller',ai:false},
+  {id:2,cat:'ai',name:'AI Security Camera 4K',desc:'AI-powered 4K camera with facial recognition, anomaly detection & cloud DVR.',price:18500,icon:'📸',badge:'AI Powered',ai:true},
+  {id:3,cat:'lighting',name:'Lutron Smart Dimmer Panel',desc:'8-channel smart dimmer with scene control and mobile app integration.',price:17500,icon:'💡',badge:'',ai:false},
+  {id:4,cat:'security',name:'4K CCTV Kit (8 Cameras)',desc:'Complete surveillance kit with night vision, AI motion detection & remote access.',price:32000,icon:'📹',badge:'New',ai:false},
+  {id:5,cat:'automation',name:'Motorized Curtain System',desc:'Ultra-quiet motorized curtains with timer, remote & smart home sync.',price:15000,icon:'🪟',badge:'',ai:false},
+  {id:6,cat:'ai',name:'AI Voice Control Hub',desc:'Natural language control for your entire space in Hindi & English. LLM-powered.',price:29999,icon:'🗣',badge:'AI Powered',ai:true},
+  {id:7,cat:'lighting',name:'Architectural LED Cove Kit',desc:'Premium COB LED strips for profile lights, coves & feature wall lighting.',price:2200,icon:'✨',badge:'',ai:false},
+  {id:8,cat:'security',name:'Biometric Access Controller',desc:'Fingerprint + RFID card access with attendance management & mobile app.',price:22000,icon:'🔐',badge:'',ai:false},
+  {id:9,cat:'ai',name:'Smart AI Energy Manager',desc:'AI-driven energy monitor that learns usage patterns and reduces bills by up to 35%.',price:14999,icon:'⚡',badge:'AI Powered',ai:true},
+  {id:10,cat:'decor',name:'Designer False Ceiling',desc:'Custom gypsum false ceiling with integrated lighting & premium POP finishes.',price:280,icon:'🏛',badge:'',ai:false},
+  {id:11,cat:'automation',name:'Smart Video Door Phone',desc:'Full HD video doorbell with face detection, mobile app & 2-way audio.',price:12500,icon:'🔔',badge:'',ai:false},
+  {id:12,cat:'lighting',name:'Lutron Radio RA3 System',desc:'Complete wireless smart lighting system. No new wiring required.',price:45000,icon:'📡',badge:'Premium',ai:false},
+];
+let cart=[],cf='all',cs='';
+
+function renderP(){
+  let d=[...prods];
+  if(cf!=='all') d=d.filter(p=>p.cat===cf);
+  if(cs==='low') d.sort((a,b)=>a.price-b.price);
+  if(cs==='high') d.sort((a,b)=>b.price-a.price);
+  document.getElementById('pGrid').innerHTML=d.map(p=>`
+    <div class="prod-card">
+      <div class="prod-img">
+        <span>${p.icon}</span>
+        ${p.badge?`<div class="prod-bdg ${p.ai?'ai':''}">${p.badge}</div>`:''}
+        <div class="prod-img-ov">
+          <button class="po-btn" onclick="addC(${p.id})">+ Add</button>
+          <button class="po-btn" onclick="gotoContact()">Enquire</button>
+        </div>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${p.cat==='ai'?'AI & Robotics':p.cat.charAt(0).toUpperCase()+p.cat.slice(1)}</div>
+        <div class="prod-name">${p.name}</div>
+        <p class="prod-desc">${p.desc}</p>
+      </div>
+      <div class="prod-foot">
+        <div class="prod-price"><sup>₹</sup>${p.price.toLocaleString('en-IN')}<sub>${p.price<1000?' /sqft':''}</sub></div>
+        <button class="add-btn" onclick="addC(${p.id})">Add +</button>
+      </div>
+    </div>`).join('');
+}
+renderP();
+
+function fP(cat,btn){cf=cat;document.querySelectorAll('.flt-group .flt').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderP();}
+function sP(v){cs=v;renderP();}
+function pf(btn){document.querySelectorAll('.port-filter .flt').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+
+function addC(id){
+  const p=prods.find(x=>x.id===id),ex=cart.find(x=>x.id===id);
+  if(ex) ex.qty++; else cart.push({...p,qty:1});
+  updC(); showT(p.name);
+}
+function updC(){
+  const cnt=cart.reduce((s,i)=>s+i.qty,0),tot=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('cCnt').textContent=cnt;
+  document.getElementById('cTot').textContent='₹'+tot.toLocaleString('en-IN');
+  const b=document.getElementById('cBody');
+  if(!cart.length){b.innerHTML='<div class="c-empty"><div class="c-ei">🛒</div><p>Cart is empty.<br><small style="color:var(--muted)">Add products to get a quote.</small></p></div>';return;}
+  b.innerHTML=cart.map(i=>`<div class="cit"><div class="cit-img">${i.icon}</div><div class="cit-info"><div class="cit-name">${i.name}</div><div class="cit-price">₹${i.price.toLocaleString('en-IN')}</div><div class="cit-qty"><button class="qb" onclick="chQ(${i.id},-1)">−</button><span class="qn">${i.qty}</span><button class="qb" onclick="chQ(${i.id},1)">+</button><button class="c-rm" onclick="rmI(${i.id})">🗑 Remove</button></div></div></div>`).join('');
+}
+function chQ(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);updC();}
+function rmI(id){cart=cart.filter(x=>x.id!==id);updC();}
+function openCart(){document.getElementById('cartD').classList.add('open');document.getElementById('ovBg').classList.add('show');}
+function closeCart(){document.getElementById('cartD').classList.remove('open');document.getElementById('ovBg').classList.remove('show');}
+function showT(n){document.getElementById('toastN').textContent=n;const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function checkout(){if(!cart.length){alert('Please add products first.');return;}alert('🎉 Enquiry received for '+cart.reduce((s,i)=>s+i.qty,0)+' item(s)!\n\nOur team will contact you within 24 hours with a custom quote.');cart=[];updC();closeCart();}
+function submitF(e){e.preventDefault();alert('✅ Enquiry sent! Our team will contact you within 24 hours for a free consultation.');e.target.reset();}
+function sub(){const i=document.querySelector('.nl-input');if(i.value){alert('Thanks for subscribing!');i.value='';}}
+
+// REVEAL
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
